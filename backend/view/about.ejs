@@ -1,0 +1,175 @@
+<%- include('include/header') %>
+
+  <div class="container mt-5">
+    <div class="bg-white text-dark p-5 rounded-4 shadow-sm border-top mb-5">
+      <div class="row align-items-center">
+        <!-- Student Image -->
+        <div class="col-md-3 text-center mb-3 mb-md-0">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQj3POqaPiltl6KcuuG7d7SKYvJzj1VlgmSAXcxv5eFJbHaTuNAVI4OM-gl0LRKE6hl6PQ&usqp=CAU"
+            alt="Student Photo" class="rounded-circle shadow" style="width:150px; height:150px; object-fit:cover;">
+        </div>
+
+        <!-- Student Details -->
+        <div class="col-md-9">
+          <h1 class="fw-bold">John Doe</h1>
+          <p class="lead mb-2">Grade: 12th | Section: A</p>
+          <p class="mb-2">Roll Number: 23 | Age: 17</p>
+          <p class="mb-2">Email: john.doe@example.com</p>
+
+          <!-- Action Buttons -->
+          <a href="/students/profile/23" class="btn btn-primary btn-sm me-2">View Profile</a>
+          <a href="/students/message/23" class="btn btn-secondary btn-sm">Send Message</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Team Section -->
+    <div id="team" class="mb-5">
+      <h2 class="mb-4 text-center fw-bold">Our Team</h2>
+      <div class="row g-4 justify-content-center">
+
+        <!-- Team Member 1 -->
+        <div class="col-md-4">
+          <div class="card bg-light shadow rounded-4 border-0">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3SbJExX120wCcmnh3_LJHw99hc9h8R6tykA&s"
+              class="card-img-top rounded-circle mx-auto mt-3" alt="John Doe"
+              style="width:100px; height:100px; object-fit:cover;">
+            <div class="card-body text-center">
+              <h5 class="card-title fw-bold">John Doe</h5>
+              <p class="card-text text-secondary mb-3">FoodKhmer24@gmail.com</p>
+              <div class="d-flex justify-content-center gap-2">
+                <a href="#" class="btn btn-outline-primary btn-sm rounded-circle"><i class="bi bi-twitter"></i></a>
+                <a href="#" class="btn btn-outline-primary btn-sm rounded-circle"><i class="bi bi-linkedin"></i></a>
+                <a href="#" class="btn btn-outline-primary btn-sm rounded-circle"><i class="bi bi-facebook"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Member 2 -->
+        <div class="col-md-4">
+          <div class="card bg-light shadow rounded-4 border-0">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3SbJExX120wCcmnh3_LJHw99hc9h8R6tykA&s"
+              class="card-img-top rounded-circle mx-auto mt-3" alt="Jane Smith"
+              style="width:100px; height:100px; object-fit:cover;">
+            <div class="card-body text-center">
+              <h5 class="card-title fw-bold">Jane Smith</h5>
+              <p class="card-text text-secondary mb-3">FoodKhmer24@gmail.com</p>
+              <div class="d-flex justify-content-center gap-2">
+                <a href="#" class="btn btn-outline-primary btn-sm rounded-circle"><i class="bi bi-twitter"></i></a>
+                <a href="#" class="btn btn-outline-primary btn-sm rounded-circle"><i class="bi bi-linkedin"></i></a>
+                <a href="#" class="btn btn-outline-primary btn-sm rounded-circle"><i class="bi bi-facebook"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Member 3 -->
+        <div class="col-md-4">
+          <div class="card bg-light shadow rounded-4 border-0">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3SbJExX120wCcmnh3_LJHw99hc9h8R6tykA&s"
+              class="card-img-top rounded-circle mx-auto mt-3" alt="Michael Lee"
+              style="width:100px; height:100px; object-fit:cover;">
+            <div class="card-body text-center">
+              <h5 class="card-title fw-bold">Michael Lee</h5>
+              <p class="card-text text-secondary mb-3">FoodKhmer24@gmail.com</p>
+              <div class="d-flex justify-content-center gap-2">
+                <a href="#" class="btn btn-outline-primary btn-sm rounded-circle"><i class="bi bi-twitter"></i></a>
+                <a href="#" class="btn btn-outline-primary btn-sm rounded-circle"><i class="bi bi-linkedin"></i></a>
+                <a href="#" class="btn btn-outline-primary btn-sm rounded-circle"><i class="bi bi-facebook"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <style>
+      .team-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .team-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
+      }
+    </style>
+
+    <!-- Fun Facts / Stats Section -->
+    <div class="row text-center mb-5">
+      <div class="col-md-3 mb-3">
+        <div class="p-4 bg-white rounded-4 shadow-sm">
+          <h2 class="fw-bold text-primary">10+</h2>
+          <p class="text-secondary">Years Experience</p>
+        </div>
+      </div>
+      <div class="col-md-3 mb-3">
+        <div class="p-4 bg-white rounded-4 shadow-sm">
+          <h2 class="fw-bold text-primary">500+</h2>
+          <p class="text-secondary">Projects Completed</p>
+        </div>
+      </div>
+      <div class="col-md-3 mb-3">
+        <div class="p-4 bg-white rounded-4 shadow-sm">
+          <h2 class="fw-bold text-primary">300+</h2>
+          <p class="text-secondary">Happy Clients</p>
+        </div>
+      </div>
+      <div class="col-md-3 mb-3">
+        <div class="p-4 bg-white rounded-4 shadow-sm">
+          <h2 class="fw-bold text-primary">50+</h2>
+          <p class="text-secondary">Awards Won</p>
+        </div>
+      </div>
+    </div>
+    <!-- Google Map Section -->
+    <div class="mb-5">
+      <h3 class="fw-bold text-center mb-4">Watch Our Introduction</h3>
+
+      <div class="row g-4 justify-content-center">
+        <!-- Video 1 -->
+        <div class="col-md-4">
+          <div class="shadow-sm rounded-4 overflow-hidden">
+            <div class="ratio ratio-16x9">
+              <iframe src="https://www.youtube.com/embed/hKzhGxy2Uqw?si=2TlxKqaMr-K4mMSj" title="YouTube video 1"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video 2 -->
+        <div class="col-md-4">
+          <div class="shadow-sm rounded-4 overflow-hidden">
+            <div class="ratio ratio-16x9">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video 2" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video 3 -->
+        <div class="col-md-4">
+          <div class="shadow-sm rounded-4 overflow-hidden">
+            <div class="ratio ratio-16x9">
+              <iframe src="https://www.youtube.com/embed/3JZ_D3ELwOQ" title="YouTube video 3" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="text-center mb-5">
+      <h3 class="fw-bold">Join Our Journey</h3>
+      <p class="text-secondary">Get in touch and let's create something amazing together!</p>
+      <a href="/contact" class="btn btn-primary btn-lg">Contact Us</a>
+    </div>
+
+  </div>

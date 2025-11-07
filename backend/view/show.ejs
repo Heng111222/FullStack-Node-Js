@@ -1,0 +1,65 @@
+<%- include('include/header', { page: "Student Details" }) %>
+
+  <div class="container d-flex justify-content-center" style="min-height: 50vh; padding-top: 60px;">
+    <div class="card shadow-sm p-4" style="max-width: 500px; width: 100%; border-radius: 12px;">
+      <h4 class="text-center mb-4" style="font-family: 'Battambang', system-ui, sans-serif;">
+        <i class="bi bi-person-lines-fill text-primary me-2"></i> STUDENT DETAILS
+      </h4>
+
+      <div class="mb-3">
+        <p><strong>ID:</strong>
+          <%= student.id %>
+        </p>
+        <p><strong>Name:</strong>
+          <%= student.name %>
+        </p>
+        <p><strong>Email:</strong>
+          <%= student.email %>
+        </p>
+        <p><strong>Grade:</strong>
+          <%= student.grade %>
+        </p>
+      </div>
+
+      <div class="d-flex justify-content-between btn-sm mt-4">
+        <a href="/" class="btn btn-secondary btn-sm me-2">
+          <i class="bi bi-arrow-left-circle"></i> Back
+        </a>
+        <div>
+          <a href="/students/edit/<%= student.id %>" class="btn btn-warning btn-sm me-2">
+            <i class="bi bi-pencil-square"></i> Edit
+          </a>
+          <form method="POST" action="/students/delete/<%= student.id %>" class="d-inline delete-form">
+            <button type="button" class="btn btn-danger btn-sm delete-btn">
+              <i class="bi bi-trash me-1"></i> Delete
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ SweetAlert2 Delete Confirmation -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".delete-btn").forEach(button => {
+        button.addEventListener("click", function () {
+          const form = this.closest(".delete-form");
+          Swal.fire({
+            title: "Are you sure?",
+            text: "This action cannot be undone.",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#d33",
+            cancelButtonColor: "#6c757d",
+            confirmButtonText: "Yes, delete it!",
+            cancelButtonText: "Cancel"
+          }).then((result) => {
+            if (result.isConfirmed) {
+              form.submit();
+            }
+          });
+        });
+      });
+    });
+  </script>

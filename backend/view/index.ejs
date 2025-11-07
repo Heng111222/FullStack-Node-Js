@@ -1,0 +1,292 @@
+<%- include('include/header', { page: "Student List" }) %>
+
+  <div class="container mt-4">
+    <h2 class="mb-4 text-center text-dark btn-sm" style="font-family: 'Battambang', system-ui, sans-serif;">
+      <i class="bi bi-people-fill me-2"></i> Student Information
+    </h2>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <!-- Add Student Button -->
+      <a href="/students/add" class="btn btn-primary btn-sm">
+        <i class="bi bi-plus-circle"></i> New-Student
+      </a>
+
+      <!-- Search / Filter by Name -->
+      <form id="searchForm" method="GET" action="/" class="d-flex" role="search">
+        <input type="text" id="searchInput" name="search" class="form-control form-control-sm me-2"
+          placeholder="Search All Fields" value="<%= typeof search !== 'undefined' ? search : '' %>">
+        <button type="submit" class="btn btn-primary btn-sm" style="width: 110px;">
+          <i class="bi bi-search"></i> Search
+        </button>
+      </form>
+
+      <script>
+        const searchForm = document.getElementById('searchForm');
+        const searchInput = document.getElementById('searchInput');
+
+        // When input is cleared, refresh page to show all data
+        searchInput.addEventListener('input', function () {
+          if (this.value === '') {
+            window.location.href = '/'; // reload page without search query
+          }
+        });
+
+        // Optional: allow Enter key to submit normally
+        searchForm.addEventListener('submit', function (e) {
+          // Do nothing, normal GET submit will happen
+        });
+      </script>
+    </div>
+
+    <table class="table border table-hover rounded-center shadow-sm">
+      <thead class="table-light text-center">
+        <tr>
+          <th>No</th>
+          <th>NAME</th>
+          <th>EMAIL</th>
+          <th>GRADE</th>
+          <th style="width: 350px;">ACTIONS</th>
+        </tr>
+      </thead>
+      <tbody class="text-center">
+        <% if (students && students.length> 0) { %>
+          <% students.forEach((student, index)=> { %>
+            <tr>
+              <td>
+                <%= index + 1 %>
+              </td>
+              <td>
+                <%= student.name %>
+              </td>
+              <td>
+                <%= student.email %>
+              </td>
+              <td>
+                <%= student.grade %>
+              </td>
+              <td class="d-flex justify-content-center gap-1">
+                <a href="/students/view/<%= student.id %>" class="btn btn-primary btn-sm me-1 text-white">
+                  <i class="bi bi-eye"></i> View</a>
+                <a href="/students/edit/<%= student.id %>" class="btn btn-warning btn-sm me-1">
+                  <i class="bi bi-pencil"></i> Edit</a>
+
+                <form method="POST" action="/students/delete/<%= student.id %>" class="delete-form"
+                  style="display:inline;">
+                  <button type="button" class="btn btn-danger btn-sm delete-btn">
+                    <i class="bi bi-trash"></i> Delete
+                  </button>
+                </form>
+              </td>
+            </tr>
+            <% }) %>
+              <% } else { %>
+                <tr>
+                  <td colspan="5" class="text-muted">No Data Students Found.</td>
+                </tr>
+                <% } %>
+      </tbody>
+    </table>
+    <!-- Pagination -->
+    <nav aria-label="Page navigation">
+      <ul class="pagination justify-content-center">
+
+        <!-- Previous button -->
+        <li class="page-item <%= currentPage === 1 ? 'disabled' : '' %>">
+          <a class="page-link"
+            href="/?<%= search ? 'search=' + search + '&' : '' %>page=<%= currentPage - 1 %>">Previous</a>
+        </li>
+
+        <!-- Page numbers -->
+        <% for(let i=1; i <=totalPages; i++) { %>
+          <li class="page-item <%= currentPage === i ? 'active' : '' %>">
+            <a class="page-link" href="/?<%= search ? 'search=' + search + '&' : '' %>page=<%= i %>">
+              <%= i %>
+            </a>
+          </li>
+          <% } %>
+
+            <!-- Next button -->
+            <li class="page-item <%= currentPage === totalPages ? 'disabled' : '' %>">
+              <a class="page-link"
+                href="/?<%= search ? 'search=' + search + '&' : '' %>page=<%= currentPage + 1 %>">Next</a>
+            </li>
+
+      </ul>
+    </nav>
+  </div>
+  <!-- ✅ SweetAlert2: Generic Success Alert -->
+  <script>
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+
+      if (urlParams.get('success') === '1') {
+        Swal.fire({
+          position: "top",           // Top center
+          icon: "success",           // Success icon
+          title: "Your Save Data Success!",
+          showConfirmButton: false,
+          timer: 1500,
+          toast: true,               // Small floating alert
+          customClass: {
+            title: 'swal-title',
+            popup: 'swal-popup',
+            icon: 'swal-icon'
+          }
+        });
+
+        // Remove query from URL after showing the alert
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    } catch (err) {
+      console.error("SweetAlert error:", err);
+    }
+  </script>
+
+  <!-- ✅ Custom SweetAlert2 CSS -->
+  <style>
+    .swal-popup {
+      font-family: "battambang", system-ui;
+      border-radius: 5px;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .swal-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #2f2f2f;
+    }
+
+    .swal-icon {
+      transform: scale(1.2);
+    }
+  </style>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".delete-btn").forEach(button => {
+      button.addEventListener("click", function () {
+        const form = this.closest(".delete-form");
+
+        Swal.fire({
+          title: "Are you sure?",
+          text: "This action cannot be undone.",
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonColor: "#d33",
+          cancelButtonColor: "#6c757d",
+          confirmButtonText: '<i class="bi bi-check-circle"></i> Accept',
+          cancelButtonText: '<i class="bi bi-x-circle"></i> Cancel',
+          customClass: {
+            popup: 'swal-popup',
+            title: 'swal-title-1',
+            htmlContainer: 'swal-text', /* targets the text */
+            confirmButton: 'swal-confirm-btn',
+            cancelButton: 'swal-cancel-btn'
+          }
+        }).then((result) => {
+          if (result.isConfirmed) {
+            form.submit();
+          }
+        });
+      });
+    });
+  });
+</script>
+
+<!-- Custom CSS -->
+<style>
+  /* Font family for popup elements */
+  .swal-popup,
+  .swal-title,
+  .swal-text,
+  .swal-confirm-btn,
+  .swal-cancel-btn {
+    font-family: 'Battambang', system-ui, sans-serif !important;
+  }
+
+  /* Title style */
+  .swal-title-1 {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: #000000 !important; /* Red title for warning look */
+  }
+
+  /* Text (description) style */
+  .swal-text {
+    font-size: 15px !important;
+    font-weight: 500;
+    color: #333 !important;
+    margin-top: 8px;
+  }
+
+  /* Confirm button (red) */
+  .swal-confirm-btn {
+    background-color: #dc3545 !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    padding: 8px 20px !important;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  /* Cancel button (gray) */
+  .swal-cancel-btn {
+    background-color: #6c757d !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    padding: 8px 20px !important;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  /* Hover effects */
+  .swal-confirm-btn:hover {
+    background-color: #b02a37 !important;
+  }
+
+  .swal-cancel-btn:hover {
+    background-color: #5a6268 !important;
+  }
+
+  /* Icon alignment inside buttons */
+  .swal-confirm-btn i,
+  .swal-cancel-btn i {
+    margin-right: 6px;
+    font-size: 15px;
+    vertical-align: middle;
+  }
+</style>
+
+  <!-- ✅ Delete Success Confirmation -->
+  <script>
+    const deleteParams = new URLSearchParams(window.location.search);
+    if (deleteParams.get('deleted') === '1') {
+      Swal.fire({
+        position: "top",
+        icon: "success",
+        title: "Student deleted success",
+        showConfirmButton: false,
+        timer: 1500,
+        toast: true
+      });
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  </script>
+
+  <!-- ✅ Update Success Confirmation -->
+  <script>
+    const updateParams = new URLSearchParams(window.location.search);
+    if (updateParams.get('updated') === '1') {
+      Swal.fire({
+        position: "top",
+        icon: "success",
+        title: "Student updated success",
+        showConfirmButton: false,
+        timer: 1500,
+        toast: true
+      });
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  </script>
